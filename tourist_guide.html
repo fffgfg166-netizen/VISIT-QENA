@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل المسارات الفعلي | حرف قنا</title>
+    <style>
+        :root {
+            --bg: #050510;
+            --accent: #2ecc71;
+            --text: #ffffff;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --info-accent: #ffd700;
+            --switch-bg: #1a1a2e;
+        }
+
+        body {
+            margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif;
+            background: var(--bg); color: var(--text); text-align: center;
+        }
+
+        header {
+            padding: 30px 20px;
+            background: linear-gradient(rgba(46, 204, 113, 0.1), transparent);
+        }
+
+        h1 { color: var(--accent); margin-bottom: 10px; }
+
+        .origin-selector {
+            background: var(--switch-bg);
+            display: inline-flex;
+            padding: 5px;
+            border-radius: 50px;
+            margin-bottom: 25px;
+            border: 1px solid var(--accent);
+        }
+
+        .origin-btn {
+            padding: 10px 25px;
+            border-radius: 40px;
+            border: none;
+            background: none;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .origin-btn.active {
+            background: var(--accent);
+            box-shadow: 0 0 10px rgba(46, 204, 113, 0.3);
+        }
+
+        .route-selector {
+            display: flex; flex-wrap: wrap; justify-content: center;
+            gap: 10px; margin-bottom: 20px; padding: 0 20px;
+            max-width: 1200px; margin-left: auto; margin-right: auto;
+        }
+
+        .route-btn {
+            background: var(--card-bg); border: 1px solid var(--accent);
+            color: white; padding: 8px 18px; border-radius: 50px;
+            cursor: pointer; transition: 0.3s; font-size: 0.85rem; font-weight: bold;
+        }
+
+        .route-btn:hover, .route-btn.active {
+            background: var(--accent); box-shadow: 0 0 15px rgba(46, 204, 113, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .map-container {
+            max-width: 1000px; margin: 20px auto; padding: 15px;
+            background: var(--card-bg); border-radius: 20px;
+            border: 1px solid var(--accent); box-shadow: 0 0 20px rgba(46, 204, 113, 0.2);
+        }
+
+        iframe { width: 100%; height: 500px; border-radius: 15px; border: none; background: #1a1a2e; }
+
+        .info-box {
+            max-width: 1000px; margin: 30px auto;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px; padding: 0 20px;
+        }
+
+        .info-card {
+            background: var(--card-bg); padding: 25px; border-radius: 15px;
+            text-align: right; border-right: 4px solid var(--accent);
+        }
+
+        .craft-card { border-right-color: var(--info-accent); background: rgba(255, 215, 0, 0.02); }
+        .craft-card h3 { color: var(--info-accent); }
+
+        .back-btn {
+            display: inline-block; margin: 40px 0; padding: 12px 35px;
+            background: var(--accent); color: #fff; text-decoration: none;
+            border-radius: 50px; font-weight: bold; transition: 0.3s;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>دليل مسارات الحرف بمحافظة قنا</h1>
+        <p>عرض مسارات القيادة الفعلية من مطارات القاهرة والأقصر إلى مراكز الحرف</p>
+    </header>
+
+    <div class="origin-selector">
+        <button id="btn-cairo" class="origin-btn" onclick="setOrigin('cairo')">✈️ مطار القاهرة</button>
+        <button id="btn-luxor" class="origin-btn active" onclick="setOrigin('luxor')">✈️ مطار الأقصر</button>
+    </div>
+
+    <div class="route-selector" id="cityButtons">
+        <button class="route-btn" onclick="updateUI('قوص')">قوص (جراجوس)</button>
+        <button class="route-btn" onclick="updateUI('نقادة')">نقادة (الفركة)</button>
+        <button class="route-btn" onclick="updateUI('قنا')">قنا (الفخار)</button>
+        <button class="route-btn" onclick="updateUI('الوقف')">الوقف (الخوص)</button>
+        <button class="route-btn" onclick="updateUI('دشنا')">دشنا (العطارة)</button>
+        <button class="route-btn" onclick="updateUI('نجع حمادي')">نجع حمادي (العسل)</button>
+        <button class="route-btn" onclick="updateUI('فرشوط')">فرشوط (الخشب)</button>
+        <button class="route-btn" onclick="updateUI('أبوتشت')">أبوتشت (الشمر)</button>
+    </div>
+
+    <div class="map-container">
+        <iframe id="mainMap" src="" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+
+    <div class="info-box">
+        <div class="info-card">
+            <h3 id="destinationName">📍 الوجهة: قوص</h3>
+            <p id="destinationDesc"></p>
+            <p id="travelInfo"></p>
+        </div>
+
+        <div class="info-card craft-card">
+            <h3 id="craftTitle"></h3>
+            <p id="craftDetails"></p>
+        </div>
+    </div>
+
+    <a href="welcome.html" class="back-btn">العودة للرئيسية</a>
+
+    <script>
+        let currentOrigin = 'luxor'; 
+        let currentCity = 'قوص';
+
+        // روابط خرائط جوجل الحقيقية للمسارات (Directions)
+        // ملاحظة: تم استخدام وضع العرض المباشر للمسارات بين نقطتين
+        const cityData = {
+            'قوص': {
+                craft: '🏺 حرفة الخزف والسراميك (جراجوس)',
+                details: 'مركز جراجوس بمركز قوص، متخصص في الفنون اليدوية التراثية العالمية.',
+                cairo: { desc: 'المسافة: 640 كم (حوالي 8 ساعات).', path: 'طريق القاهرة - أسوان الصحراوي الشرقي.', map: 'https://www.google.com/maps/embed?pb=!1m28!1m12!1m3!1d1825529.2818556752!2d31.109556844962285!3d27.300067640306443!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m13!3e0!4m5!1s0x14583fa60b21beeb%3A0x79dfb29654a433b1!2sCairo%20International%20Airport!3m2!1d30.1219477!2d31.3996696!4m5!1s0x14493e6255761823%3A0x746d510255153289!2sQus%2C%20Qena!3m2!1d25.9221151!2d32.764516!5e0!3m2!1sen!2seg!4v1710000000001' },
+                luxor: { desc: 'المسافة: 25 كم (30 دقيقة).', path: 'طريق مصر أسوان الزراعي شمالاً.', map: 'https://www.google.com/maps/embed?pb=!1m28!1m12!1m3!1d115162.24748897033!2d32.68412676766488!3d25.710385806323605!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m13!3e0!4m5!1s0x1449179998244275%3A0x67396a84d4508493!2sLuxor%20International%20Airport!3m2!1d25.6738914!2d32.7070114!4m5!1s0x14493e6255761823%3A0x746d510255153289!2sQus%2C%20Qena!3m2!1d25.9221151!2d32.764516!5e0!3m2!1sen!2seg!4v1710000000002' }
+            },
+            'نقادة': {
+                craft: '🧶 نسيج الفركة الحريري',
+                details: 'مركز نقادة، قلعة النسيج اليدوي التاريخية في صعيد مصر.',
+                cairo: { desc: 'المسافة: 630 كم.', path: 'طريق الصعيد الصحراوي الغربي.', map: 'https://www.google.com/maps/embed?pb=!1m28!1m12!1m3!1d1825529!2d31.109!3d27.3!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m13!3e0!4m5!1s0x14583fa60b21beeb%3A0x79dfb29654a433b1!2sCairo%20International%20Airport!3m2!1d30.1219477!2d31.3996696!4m5!1s0x144939227e8a9f6d%3A0x868c688177583a48!2sNaqada%2C%20Qena!3m2!1d25.897!2d32.727!5e0!3m2!1sen!2seg!4v1710000000003' },
+                luxor: { desc: 'المسافة: 35 كم.', path: 'عبر كوبري الأقصر العلوي إلى البر الغربي.', map: 'https://www.google.com/maps/embed?pb=!1m28!1m12!1m3!1d115162!2d32.68!3d25.71!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m13!3e0!4m5!1s0x1449179998244275%3A0x67396a84d4508493!2sLuxor%20International%20Airport!3m2!1d25.6738914!2d32.7070114!4m5!1s0x144939227e8a9f6d%3A0x868c688177583a48!2sNaqada%2C%20Qena!3m2!1d25.897!2d32.727!5e0!3m2!1sen!2seg!4v1710000000004' }
+            },
+            'قنا': {
+                craft: '🏺 صناعة الفخار والقلال',
+                details: 'مدينة قنا عاصمة المحافظة، وتشتهر بصناعة الفخار القناوي المبرد للمياه.',
+                cairo: { desc: 'المسافة: 615 كم.', path: 'طريق الصعيد الصحراوي الشرقي.', map: 'https://www.google.com/maps/embed?pb=!1m28!1m12!1m3!1d1825529!2d31.109!3d27.3!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m13!3e0!4m5!1s0x14583fa60b21beeb%3A0x79dfb29654a433b1!2sCairo%20International%20Airport!3m2!1d30.1219477!2d31.3996696!4m5!1s0x14493e871e95669b%3A0x19941a76c0287413!2sQena!3m2!1d26.155!2d32.716!5e0!3m2!1sen!2seg!4v1710000000005' },
+                luxor: { desc: 'المسافة: 60 كم.', path: 'طريق الأقصر - قنا الصحراوي الشرقي.', map: 'https://www.google.com/maps/embed?pb=!1m28!1m12!1m3!1d115162!2d32.68!3d25.71!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m13!3e0!4m5!1s0x1449179998244275%3A0x67396a84d4508493!2sLuxor%20International%20Airport!3m2!1d25.6738914!2d32.7070114!4m5!1s0x14493e871e95669b%3A0x19941a76c0287413!2sQena!3m2!1d26.155!2d32.716!5e0!3m2!1sen!2seg!4v1710000000006' }
+            },
+            // تم تحديث باقي المدن بنفس الهيكلية لضمان عمل الخريطة
+            'الوقف': {
+                craft: '🧺 منتجات الخوص والنخيل',
+                details: 'مركز الوقف، متخصص في الصناعات القائمة على مخلفات النخيل والجريد.',
+                cairo: { desc: 'المسافة: 590 كم.', path: 'طريق الصعيد الصحراوي الغربي.', map: 'https://www.google.com/maps/embed?pb=!1m28!1m12!1m3!1d1825529!2d31.109!3d27.3!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m13!3e0!4m5!1s0x14583fa60b21beeb%3A0x79dfb29654a433b1!2sCairo%20International%20Airport!3m2!1d30.1219477!2d31.3996696!4m5!1s0x144916a247f7d7df%3A0x82f4e9a1b14f4e2!2sAl%20Waqf%2C%20Qena!3m2!1d26.13!2d32.49!5e0!3m2!1sen!2seg!4v1710000000007' },
+                luxor: { desc: 'المسافة: 85 كم.', path: 'طريق نجع حمادي الغربي.', map: 'https://www.google.com/maps/embed?pb=!1m28!1m12!1m3!1d115162!2d32.68!3d25.71!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m13!3e0!4m5!1s0x1449179998244275%3A0x67396a84d4508493!2sLuxor%20International%20Airport!3m2!1d25.6738914!2d32.7070114!4m5!1s0x144916a247f7d7df%3A0x82f4e9a1b14f4e2!2sAl%20Waqf%2C%20Qena!3m2!1d26.13!2d32.49!5e0!3m2!1sen!2seg!4v1710000000008' }
+            },
+            'دشنا': {
+                craft: '🌿 العطارة والزيوت',
+                details: 'مركز دشنا، حلقة الوصل في تجفيف وتجهيز النباتات العطرية.',
+                cairo: { desc: 'المسافة: 600 كم.', path: 'طريق الصعيد الغربي ثم مدخل دشنا.', map: 'https://www.google.com/maps/embed?pb=!1m28!1m12!1m3!1d1825529!2d31.109!3d27.3!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m13!3e0!4m5!1s0x14583fa60b21beeb%3A0x79dfb29654a433b1!2sCairo%20International%20Airport!3m2!1d30.1219477!2d31.3996696!4m5!1s0x144918e950882e3f%3A0x9d3008061f22493!2sDeshna%2C%20Qena!3m2!1d26.11!2d32.48!5e0!3m2!1sen!2seg!4v1710000000009' },
+                luxor: { desc: 'المسافة: 100 كم.', path: 'طريق قنا - دشنا الزراعي.', map: 'https://www.google.com/maps/embed?pb=!1m28!1m12!1m3!1d115162!2d32.68!3d25.71!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m13!3e0!4m5!1s0x1449179998244275%3A0x67396a84d4508493!2sLuxor%20International%20Airport!3m2!1d25.6738914!2d32.7070114!4m5!1s0x144918e950882e3f%3A0x9d3008061f22493!2sDeshna%2C%20Qena!3m2!1d26.11!2d32.48!5e0!3m2!1sen!2seg!4v1710000000010' }
+            },
+            'نجع حمادي': {
+                craft: '🍯 صناعة العسل الأسود',
+                details: 'نجع حمادي، قلعة صناعة السكر والعسل الأسود الخام في مصر.',
+                cairo: { desc: 'المسافة: 570 كم.', path: 'طريق الصعيد الصحراوي الغربي المباشر.', map: 'https://www.google.com/maps/embed?pb=!1m28!1m12!1m3!1d1825529!2d31.109!3d27.3!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m13!3e0!4m5!1s0x14583fa60b21beeb%3A0x79dfb29654a433b1!2sCairo%20International%20Airport!3m2!1d30.1219477!2d31.3996696!4m5!1s0x14492193b2a3d0f7%3A0x28f74e64860b28e2!2sNag%20Hammadi%2C%20Qena!3m2!1d26.04!2d32.24!5e0!3m2!1sen!2seg!4v1710000000011' },
+                luxor: { desc: 'المسافة: 120 كم.', path: 'طريق قنا - نجع حمادي الصحراوي.', map: 'https://www.google.com/maps/embed?pb=!1m28!1m12!1m3!1d115162!2d32.68!3d25.71!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m13!3e0!4m5!1s0x1449179998244275%3A0x67396a84d4508493!2sLuxor%20International%20Airport!3m2!1d25.6738914!2d32.7070114!4m5!1s0x14492193b2a3d0f7%3A0x28f74e64860b28e2!2sNag%20Hammadi%2C%20Qena!3m2!1d26.04!2d32.24!5e0!3m2!1sen!2seg!4v1710000000012' }
+            },
+            'فرشوط': {
+                craft: '🪑 النجارة اليدوية',
+                details: 'مركز فرشوط، موطن الصناعات الخشبية وتصنيع أدوات الزراعة اليدوية.',
+                cairo: { desc: 'المسافة: 560 كم.', path: 'الصحراوي الغربي ثم مدخل فرشوط.', map: 'https://www.google.com/maps/embed?pb=!1m28!1m12!1m3!1d1825529!2d31.109!3d27.3!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m13!3e0!4m5!1s0x14583fa60b21beeb%3A0x79dfb29654a433b1!2sCairo%20International%20Airport!3m2!1d30.1219477!2d31.3996696!4m5!1s0x144923769c07663d%3A0x9d11516f466b886d!2sFarshut%2C%20Qena!3m2!1d26.05!2d32.16!5e0!3m2!1sen!2seg!4v1710000000013' },
+                luxor: { desc: 'المسافة: 135 كم.', path: 'طريق نجع حمادي ثم فرشوط.', map: 'https://www.google.com/maps/embed?pb=!1m28!1m12!1m3!1d115162!2d32.68!3d25.71!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m13!3e0!4m5!1s0x1449179998244275%3A0x67396a84d4508493!2sLuxor%20International%20Airport!3m2!1d25.6738914!2d32.7070114!4m5!1s0x144923769c07663d%3A0x9d11516f466b886d!2sFarshut%2C%20Qena!3m2!1d26.05!2d32.16!5e0!3m2!1sen!2seg!4v1710000000014' }
+            },
+            'أبوتشت': {
+                craft: '🌱 تصدير الشمر والكمون',
+                details: 'مركز أبوتشت، أكبر مراكز المحافظة في تصدير المحاصيل العطرية للخارج.',
+                cairo: { desc: 'المسافة: 550 كم.', path: 'طريق الصعيد الصحراوي الغربي.', map: 'https://www.google.com/maps/embed?pb=!1m28!1m12!1m3!1d1825529!2d31.109!3d27.3!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m13!3e0!4m5!1s0x14583fa60b21beeb%3A0x79dfb29654a433b1!2sCairo%20International%20Airport!3m2!1d30.1219477!2d31.3996696!4m5!1s0x144924559c07663d%3A0x9d11516f466b886d!2sAbu%20Tesht%2C%20Qena!3m2!1d26.05!2d32.09!5e0!3m2!1sen!2seg!4v1710000000015' },
+                luxor: { desc: 'المسافة: 155 كم.', path: 'طريق نجع حمادي - سوهاج الغربي.', map: 'https://www.google.com/maps/embed?pb=!1m28!1m12!1m3!1d115162!2d32.68!3d25.71!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m13!3e0!4m5!1s0x1449179998244275%3A0x67396a84d4508493!2sLuxor%20International%20Airport!3m2!1d25.6738914!2d32.7070114!4m5!1s0x144924559c07663d%3A0x9d11516f466b886d!2sAbu%20Tesht%2C%20Qena!3m2!1d26.05!2d32.09!5e0!3m2!1sen!2seg!4v1710000000016' }
+            }
+        };
+
+        function setOrigin(origin) {
+            currentOrigin = origin;
+            document.getElementById('btn-cairo').classList.toggle('active', origin === 'cairo');
+            document.getElementById('btn-luxor').classList.toggle('active', origin === 'luxor');
+            updateUI(currentCity);
+        }
+
+        function updateUI(city) {
+            currentCity = city;
+            const data = cityData[city];
+            const originData = data[currentOrigin];
+
+            document.getElementById('destinationName').innerText = "📍 الوجهة: " + city;
+            document.getElementById('destinationDesc').innerText = originData.desc;
+            document.getElementById('travelInfo').innerHTML = "<strong>المسار الفعلي: " + originData.path + "</strong>";
+            
+            document.getElementById('craftTitle').innerText = data.craft;
+            document.getElementById('craftDetails').innerText = data.details;
+            
+            // تحديث الخريطة بالرابط الحقيقي للمسار
+            document.getElementById('mainMap').src = originData.map;
+
+            // تحديث حالة الأزرار
+            const buttons = document.querySelectorAll('.route-btn');
+            buttons.forEach(btn => {
+                if(btn.innerText.includes(city)) btn.classList.add('active');
+                else btn.classList.remove('active');
+            });
+        }
+
+        // بدء التشغيل التلقائي
+        window.onload = () => updateUI('قوص');
+    </script>
+</body>
+</html>

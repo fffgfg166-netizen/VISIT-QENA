@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خزف جراجوس وقنا | أصالة الصعيد</title>
+    <style>
+        :root {
+            --accent: #4facfe; /* لون الخزف السماوي */
+            --bg-dark: #050510;
+            --card-glass: rgba(255, 255, 255, 0.03);
+            --text-main: #e0e0e0;
+        }
+
+        body {
+            margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif;
+            background: var(--bg-dark); color: var(--text-main); line-height: 1.8;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 50px 20px; }
+
+        header { text-align: center; margin-bottom: 50px; }
+        h1 { 
+            color: var(--accent); font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(79, 172, 254, 0.3);
+        }
+
+        /* معرض صور مجلد mmm */
+        .gallery {
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px; margin-bottom: 50px;
+        }
+        .gallery-item {
+            height: 200px; border-radius: 15px; overflow: hidden;
+            border: 1px solid rgba(79, 172, 254, 0.2); position: relative;
+        }
+        .gallery-item img { 
+            width: 100%; height: 100%; object-fit: cover; 
+            transition: 0.5s; 
+        }
+        .gallery-item:hover img { transform: scale(1.1); }
+
+        .section-box {
+            background: var(--card-glass); padding: 30px; border-radius: 20px;
+            border-right: 5px solid var(--accent); margin-bottom: 25px;
+            backdrop-filter: blur(10px);
+        }
+        
+        h2 { color: var(--accent); border-bottom: 1px solid rgba(79, 172, 254, 0.2); padding-bottom: 10px; }
+        .highlight { color: var(--accent); font-weight: bold; }
+
+        .back-btn {
+            display: inline-block; margin: 30px 0; text-decoration: none;
+            color: var(--accent); border: 2px solid var(--accent);
+            padding: 12px 40px; border-radius: 50px; transition: 0.4s; font-weight: bold;
+        }
+        .back-btn:hover { background: var(--accent); color: #000; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>فن الخزف في قنا (جراجوس ونقادة)</h1>
+    </header>
+
+    <div class="gallery">
+        <div class="gallery-item"><img src="mmm/1.jpeg" alt="خزف 1"></div>
+        <div class="gallery-item"><img src="mmm/2.jpeg" alt="خزف 2"></div>
+        <div class="gallery-item"><img src="mmm/3.jpeg" alt="خزف 3"></div>
+        <div class="gallery-item"><img src="mmm/4.jpeg" alt="خزف 4"></div>
+        <div class="gallery-item"><img src="mmm/5.jpeg" alt="خزف 5"></div>
+        <div class="gallery-item"><img src="mmm/6.jpeg" alt="خزف 6"></div>
+    </div>
+
+    <div class="section-box">
+        <p>تُعد محافظة قنا، وتحديداً قرية <span class="highlight">"جراجوس"</span> بمركز قوص ومدينة <span class="highlight">"نقادة"</span>، من أهم القلاع التاريخية لصناعة الخزف والفخار في مصر. هذه الحرفة ليست مجرد نشاط اقتصادي، بل هي موروث شعبي يمتد بجذوره إلى العصور المصرية القديمة.</p>
+    </div>
+
+    <div class="section-box">
+        <h2>1. مركز جراجوس للخزف</h2>
+        <p>يعتبر مصنع خزف جراجوس الأشهر عالمياً، تأسس عام 1955 بمبادرة من الراهب الفرنسي "ستيفان دي مونجولفييه" والمعماري <span class="highlight">حسن فتحي</span>.</p>
+        <ul>
+            <li><b>الطابع الفني:</b> ألوان مستوحاة من الطبيعة (الأخضر، البني، الأزرق).</li>
+            <li><b>المواد الخام:</b> الطمي الأسواني عالي الجودة.</li>
+        </ul>
+    </div>
+
+    <div class="section-box">
+        <h2>2. صناعة الفخار في "نقادة"</h2>
+        <p>تشتهر بإنتاج <span class="highlight">"القلل" القناوية</span> التي تمتاز بمساميتها العالية وقدرتها على تبريد المياه طبيعياً.</p>
+    </div>
+
+    <div class="section-box">
+        <h2>3. التقنيات والمواد</h2>
+        <p>تعتمد الصناعة على <b>الدولاب اليدوي</b>، الأفران التقليدية عالية الحرارة، و <b>الرسم اليدوي</b> الذي يجعل كل قطعة فريدة.</p>
+    </div>
+
+    <div style="text-align: center;">
+        <a href="welcome.html" class="back-btn">← العودة للرئيسية</a>
+    </div>
+</div>
+
+</body>
+</html>

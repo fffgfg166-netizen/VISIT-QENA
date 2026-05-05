@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Qena Crafts | عالم حرف قنا</title>
+    <style>
+        :root {
+            --bg: #050510;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --accent: #ffd700;
+            --farka-accent: #e91e63;
+            --tourist-accent: #2ecc71;
+            --text: #ffffff;
+            --rainbow: linear-gradient(to right, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #8b00ff);
+        }
+
+        body {
+            margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif;
+            background: var(--bg); color: var(--text); text-align: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* تنسيق الصور العلوية */
+        .top-left-img, .top-right-logo {
+            position: absolute;
+            top: 20px;
+            width: 80px;
+            height: 80px;
+            border-radius: 15px;
+            border: 2px solid var(--accent);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+            object-fit: cover;
+            transition: 0.4s;
+            z-index: 100;
+        }
+
+        .top-left-img { left: 20px; }
+        .top-right-logo { right: 20px; }
+
+        .top-left-img:hover, .top-right-logo:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.8);
+        }
+
+        .hero {
+            height: 35vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+        }
+
+        h1 {
+            font-size: clamp(1.8rem, 5vw, 3rem); margin: 0;
+            background: linear-gradient(90deg, #ffd700, #ff8c00);
+            -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px; padding: 20px 40px; max-width: 1200px; margin: 0 auto;
+        }
+
+        .card {
+            background: var(--card-bg); border: 1px solid rgba(255, 215, 0, 0.1);
+            border-radius: 20px; padding: 25px; transition: 0.4s;
+            text-decoration: none; color: inherit; display: flex; flex-direction: column; justify-content: space-between;
+            backdrop-filter: blur(10px);
+        }
+
+        .card:hover { border-color: var(--accent); transform: translateY(-10px); box-shadow: 0 10px 30px rgba(255, 215, 0, 0.15); }
+        .card h3 { color: var(--accent); margin: 0 0 10px 0; font-size: 1.4rem; }
+        .card p { font-size: 0.9rem; opacity: 0.8; line-height: 1.5; }
+        .click-hint { font-size: 0.8rem; color: var(--accent); font-weight: bold; margin-top: 15px; }
+
+        /* تنسيق خاص لكارت الفركة */
+        .card-farka { border-color: rgba(233, 30, 99, 0.2); }
+        .card-farka:hover { border-color: var(--farka-accent); box-shadow: 0 10px 30px rgba(233, 30, 99, 0.2); }
+        .card-farka h3, .card-farka .click-hint { color: var(--farka-accent); }
+
+        /* تنسيق كارت دليل السائح */
+        .card-tourist { border-color: rgba(46, 204, 113, 0.2); }
+        .card-tourist:hover { border-color: var(--tourist-accent); box-shadow: 0 10px 30px rgba(46, 204, 113, 0.2); }
+        .card-tourist h3, .card-tourist .click-hint { color: var(--tourist-accent); }
+
+        /* تنسيق كارت الخزف */
+        .card-ceramics { border-color: rgba(79, 172, 254, 0.3); }
+        .card-ceramics:hover { border-color: #4facfe; box-shadow: 0 10px 30px rgba(79, 172, 254, 0.2); }
+        .card-ceramics h3, .card-ceramics .click-hint { color: #4facfe; }
+
+        /* كارت المطور */
+        .dev-name {
+            background: var(--rainbow); background-size: 200% auto;
+            -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900; font-size: 1.7rem;
+            animation: rainbow_anim 3s linear infinite;
+        }
+
+        @keyframes rainbow_anim {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        .btn-exit {
+            display: inline-block; margin: 30px 0; padding: 12px 40px;
+            border: 1px solid #ff4444; color: #ff4444; text-decoration: none; border-radius: 50px;
+            transition: 0.3s;
+        }
+        .btn-exit:hover { background: #ff4444; color: #fff; }
+
+        @media (max-width: 600px) {
+            .top-left-img, .top-right-logo { width: 60px; height: 60px; }
+            .hero { height: 45vh; }
+        }
+    </style>
+</head>
+<body>
+
+    <img src="images.jfif" alt="صورة تراثية" class="top-left-img">
+    <img src="logo.jpg" alt="لوجو قنا" class="top-right-logo">
+
+    <div class="hero">
+        <h1>Welcome to Qena Crafts</h1>
+        <p style="opacity: 0.6; letter-spacing: 1px;">البوابة الرقمية لأصالة الحرف اليدوية في قنا</p>
+    </div>
+
+    <div class="grid">
+        <a href="farka.html" class="card card-farka">
+            <h3>نسيج الفركة</h3>
+            <p>تراث نقادة العالمي، أثواب حريرية تنسج قصص التواصل بين قنا وأعماق أفريقيا.</p>
+            <span class="click-hint">استكشف التفاصيل ←</span>
+        </a>
+
+        <a href="tourist_guide.html" class="card card-tourist">
+            <h3>دليل السائح</h3>
+            <p>خريطة تفاعلية توضح لك المسار من مطار القاهرة الدولي حتى مراكز الحرف اليدوية بقنا.</p>
+            <span class="click-hint">فتح الخريطة والمسار ←</span>
+        </a>
+
+        <a href="pottery.html" class="card">
+            <h3>الفخار القناوي</h3>
+            <p>سر "القلة" التي تبرد الماء طبيعياً، تراث ممتد من طمي النيل العظيم.</p>
+            <span class="click-hint">استكشف التفاصيل ←</span>
+        </a>
+
+        <a href="ceramics.html" class="card card-ceramics">
+            <h3>خزف جراجوس</h3>
+            <p>من قرية جراجوس إلى معارض العالم، فن الخزف الملون والراقي بأيدي مبدعي قوص.</p>
+            <span class="click-hint">استكشف التفاصيل ←</span>
+        </a>
+
+        <a href="fennel.html" class="card">
+            <h3>حرفة الشمر</h3>
+            <p>زراعة الذهب الأخضر في حقول قنا، وصناعة الزيوت العطرية والطبية الفريدة.</p>
+            <span class="click-hint">استكشف التفاصيل ←</span>
+        </a>
+
+        <a href="honey.html" class="card">
+            <h3>العسل الأسود</h3>
+            <p>قلب الصناعة في نجع حمادي، رحلة تحويل قصب السكر إلى "الذهب الأسود" الأصيل.</p>
+            <span class="click-hint">استكشف التفاصيل ←</span>
+        </a>
+
+        <a href="https://wa.me/201067579526" target="_blank" class="card" style="border: 1px solid rgba(255,255,255,0.1);">
+            <h3 style="color: #fff; opacity: 0.5; font-size: 0.8rem; margin-bottom: 5px;">DEVELOPED BY</h3>
+            <div class="dev-name">AHMED WAEL SAAD</div>
+            <p style="margin-top: 10px;">اضغط للتواصل المباشر عبر واتساب</p>
+            <span class="click-hint" style="background: var(--rainbow); -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: rainbow_anim 3s linear infinite;">تواصل الآن ←</span>
+        </a>
+    </div>
+    
+    <a href="index.html" class="btn-exit">تسجيل الخروج</a>
+
+</body>
+</html>

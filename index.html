@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <link rel="shortcut icon" href="./images.jfif" type="image/x-icon">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visit Qena | بوابة الخريطة الرقمية</title>
+    <style>
+        :root {
+            --rainbow-gradient: linear-gradient(124deg, #ff2400, #e81d1d, #e8b71d, #e3e81d, #1de840, #1ddde8, #2b1de8, #dd00f3, #dd00f3);
+            --grid-color: rgba(255, 255, 255, 0.1);
+            --card-bg: rgba(10, 10, 25, 0.85);
+            --text-main: #ffffff;
+            --input-bg: rgba(255, 255, 255, 0.1);
+            --border-color: rgba(255, 255, 255, 0.2);
+            --whatsapp-green: #25d366;
+        }
+
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: var(--rainbow-gradient);
+            background-size: 1800% 1800%;
+            animation: rainbowAnimation 18s ease infinite;
+            height: 100vh; display: flex;
+            flex-direction: column; 
+            justify-content: center; align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        @keyframes rainbowAnimation {
+            0% { background-position: 0% 82% }
+            50% { background-position: 100% 19% }
+            100% { background-position: 0% 82% }
+        }
+
+        .rainbow-text {
+            background: linear-gradient(to right, #ef5350, #f48fb1, #7e57c2, #2196f3, #26c6da, #43a047, #eeff41, #f9a825, #ff5722);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 400% 400%;
+            animation: moveTextGradient 5s linear infinite;
+        }
+
+        @keyframes moveTextGradient {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        .sub-description {
+            color: #00f2fe;
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .corner-img {
+            position: absolute;
+            top: 20px;
+            width: 70px; height: 70px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 2px solid rgba(255,255,255,0.3);
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+            z-index: 100;
+            background: white;
+        }
+
+        .img-left { left: 20px; }
+        .img-right { right: 20px; }
+
+        .login-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 40px; border-radius: 30px; width: 400px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+            text-align: center; z-index: 10;
+            transition: 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .input-group { position: relative; margin-bottom: 25px; }
+
+        .hint-text {
+            display: block; font-size: 0.85rem; color: #ffd700;
+            margin-bottom: 5px; transition: 0.3s; opacity: 1;
+        }
+
+        .hidden-hint { opacity: 0; transform: translateY(-5px); pointer-events: none; }
+
+        .input-group input {
+            width: 100%; padding: 15px; background: var(--input-bg);
+            border: 1px solid var(--border-color); border-radius: 12px;
+            color: #fff; text-align: center; outline: none; font-size: 1rem;
+            box-sizing: border-box; transition: 0.3s;
+        }
+
+        .login-btn {
+            width: 100%; padding: 15px; background: #ffffff;
+            border: none; border-radius: 12px; color: #333;
+            font-weight: bold; cursor: pointer; transition: 0.4s;
+            font-size: 1.1rem; margin-top: 10px;
+        }
+
+        .login-btn:hover { 
+            background: #00f2fe; color: #fff;
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.6);
+        }
+
+        /* --- تطوير قسم المطور واتساب --- */
+        .developer-footer {
+            margin-top: 25px;
+            z-index: 10;
+            text-align: center;
+        }
+
+        .dev-link {
+            text-decoration: none;
+            color: #fff;
+            font-weight: bold;
+            padding: 8px 20px;
+            border-radius: 30px;
+            border: 2px solid var(--whatsapp-green);
+            background: rgba(37, 211, 102, 0.1);
+            transition: 0.5s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-shadow: 0 0 5px rgba(255,255,255,0.3);
+            animation: pulseGlow 2s infinite;
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 5px rgba(37, 211, 102, 0.2); }
+            50% { box-shadow: 0 0 20px rgba(37, 211, 102, 0.6); }
+            100% { box-shadow: 0 0 5px rgba(37, 211, 102, 0.2); }
+        }
+
+        .dev-link:hover {
+            background: var(--whatsapp-green);
+            color: #fff;
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 0 30px var(--whatsapp-green);
+        }
+
+        .dev-name { display: block; font-size: 0.9rem; }
+        .dev-num { font-size: 0.8rem; opacity: 0.9; }
+
+        #error-msg { color: #ff4d4d; font-size: 0.9rem; margin-bottom: 15px; display: none; }
+    </style>
+</head>
+<body>
+
+    <img src="images.jfif" alt="Images" class="corner-img img-left">
+    <img src="logo.jpg" alt="Logo" class="corner-img img-right">
+
+    <div class="login-card">
+        <h1 class="rainbow-text">VISIT QENA</h1>
+        <p class="sub-description">بوابة الخريطة الرقمية للحرف اليدوية</p>
+        
+        <div id="error-msg"></div>
+
+        <form id="loginForm">
+            <div class="input-group">
+                <span id="user-hint" class="hint-text">الحساب: QENA@gmail.com</span>
+                <input type="email" id="user" placeholder="البريد الإلكتروني" required oninput="checkInput('user')">
+            </div>
+            <div class="input-group">
+                <span id="pass-hint" class="hint-text">كلمة السر: 87890</span>
+                <input type="password" id="pass" placeholder="كلمة المرور" required oninput="checkInput('pass')">
+            </div>
+            <button type="button" onclick="validate()" class="login-btn">دخول عبر بوابة الألوان</button>
+        </form>
+    </div>
+
+    <div class="developer-footer">
+        <a href="https://wa.me/201067579526" target="_blank" class="dev-link">
+            <span>🟢</span>
+            <div>
+                <span class="dev-name">المطور: AHMED WAEL SAAD</span>
+                <span class="dev-num">+20 106 757 9526</span>
+            </div>
+        </a>
+    </div>
+
+    <script>
+        function checkInput(id) {
+            const input = document.getElementById(id);
+            const hint = document.getElementById(id + '-hint');
+            if (input.value.length > 0) {
+                hint.classList.add('hidden-hint');
+            } else {
+                hint.classList.remove('hidden-hint');
+            }
+        }
+
+        function validate() {
+            const u = document.getElementById('user').value;
+            const p = document.getElementById('pass').value;
+            const error = document.getElementById('error-msg');
+
+            if(u === "QENA@gmail.com" && p === "87890") {
+                document.querySelector('.login-card').style.transform = "scale(0) rotate(720deg)";
+                document.querySelector('.login-card').style.opacity = "0";
+                setTimeout(() => { window.location.href = "welcome.html"; }, 800);
+            } else {
+                error.style.display = "block";
+                error.innerText = "البيانات غير صحيحة!";
+            }
+        }
+    </script>
+</body>
+</html>
