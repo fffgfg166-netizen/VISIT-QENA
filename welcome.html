@@ -11,6 +11,7 @@
             --accent: #ffd700;
             --farka-accent: #e91e63;
             --tourist-accent: #2ecc71;
+            --maps-accent: #00e5ff; /* لون مميز لكارت الخرائط */
             --text: #ffffff;
             --rainbow: linear-gradient(to right, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #8b00ff);
         }
@@ -83,6 +84,11 @@
         .card-tourist:hover { border-color: var(--tourist-accent); box-shadow: 0 10px 30px rgba(46, 204, 113, 0.2); }
         .card-tourist h3, .card-tourist .click-hint { color: var(--tourist-accent); }
 
+        /* تنسيق كارت الخرائط الإلكترونية الجديد */
+        .card-maps { border-color: rgba(0, 229, 255, 0.2); }
+        .card-maps:hover { border-color: var(--maps-accent); box-shadow: 0 10px 30px rgba(0, 229, 255, 0.25); }
+        .card-maps h3, .card-maps .click-hint { color: var(--maps-accent); }
+
         /* تنسيق كارت الخزف */
         .card-ceramics { border-color: rgba(79, 172, 254, 0.3); }
         .card-ceramics:hover { border-color: #4facfe; box-shadow: 0 10px 30px rgba(79, 172, 254, 0.2); }
@@ -126,6 +132,13 @@
     </div>
 
     <div class="grid">
+        <!-- كارت الخرائط الإلكترونية الجديد مضاف هنا في البداية لأهميته وضمان الثيم الديناميكي -->
+        <a href="cfcfcf.html" class="card card-maps">
+            <h3>الخرائط الإلكترونية الجغرافية</h3>
+            <p>أطلس تفاعلي يستعرض نظم المعلومات الجغرافية لرصد التوطن الحرفي والحرم المكاني بمحافظة قنا لعام 2026م.</p>
+            <span class="click-hint">استكشف الخرائط والأطلس الرقمي ←</span>
+        </a>
+
         <a href="farka.html" class="card card-farka">
             <h3>نسيج الفركة</h3>
             <p>تراث نقادة العالمي، أثواب حريرية تنسج قصص التواصل بين قنا وأعماق أفريقيا.</p>
